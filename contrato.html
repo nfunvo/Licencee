@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Helvetica; font-size: 11pt; line-height: 1.4; }
+  h1 { text-align: center; font-size: 16pt; }
+  h2 { font-size: 11pt; margin-bottom: 2px; }
+  p { text-align: justify; }
+</style>
+</head>
+<body>
+
+<h1>Contrato de Licença</h1>
+<p style="text-align:center">(DIREITOS NÃO-EXCLUSIVOS)</p>
+
+<p>Este contrato de licença é celebrado na {{ data_extenso }} ("Data Efetiva")
+entre {{ licenciado }} (doravante "Licenciado"), com endereço principal em {{ pais }},
+e Nemésio Alberto Funvo (doravante "Licenciante"), ... A Composição intitula-se
+<b>{{ composicao }}</b> ...</p>
+
+<h2>Uso Master</h2>
+<p> ...cola o texto aqui... </p>
+
+<!-- repete h2 + p para cada secção:
+     Direitos Mecânicos (usa {{ valor }}), Direitos de Performance,
+     Direitos de Sincronização, Direitos de Transmissão, Amostras de Áudio,
+     Créditos, Consideração (usa {{ valor }}), Disposições Gerais, Publicação -->
+
+<p><b>As partes executaram devidamente este contrato na data acima mencionada.</b></p>
+
+<table width="100%">
+  <tr>
+    <td width="50%">
+      Licenciante:<br>
+      <img src="assinatura.png" height="60"><br>
+      Data: {{ data_curta }}<br>
+      Nemésio Alberto Funvo - Produtor
+    </td>
+    <td width="50%">
+      Licenciado:<br><br><br>
+      Data: __/__/2026<br>
+      {{ licenciado }} - Artista
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
