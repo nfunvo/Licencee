@@ -3,44 +3,106 @@
 <head>
 <meta charset="utf-8">
 <style>
-  @page { size: A4; margin: 2cm; }
-  body { font-family: Helvetica; font-size: 11pt; line-height: 1.4; }
-  h1 { text-align: center; font-size: 16pt; }
-  h2 { font-size: 11pt; margin-bottom: 2px; }
-  p { text-align: justify; }
+  @page { size: A4; margin: 1.5cm; }
+body { font-size: 10pt; line-height: 1.3; }
+h1 { font-size: 15pt; margin: 0 0 4px; }
+h2 { font-size: 10.5pt; margin: 8px 0 2px; }
+p { margin: 2px 0 6px; }
+hr { border: none; border-top: 1px solid #999; margin: 8px 0; }
+table { page-break-inside: avoid; }
 </style>
 </head>
 <body>
 
-<h1>Contrato de Licença</h1>
-<p style="text-align:center">(DIREITOS NÃO-EXCLUSIVOS)</p>
+<h1>Contrato de Licença {{ tipo }}</h1>
+<p style="text-align:center">(DIREITOS {{ "EXCLUSIVOS" if lic.exclusiva else "NÃO-EXCLUSIVOS" }})</p>
 
 <p>Este contrato de licença é celebrado na {{ data_extenso }} ("Data Efetiva")
-entre {{ licenciado }} (doravante "Licenciado"), com endereço principal em {{ pais }},
-e Nemésio Alberto Funvo (doravante "Licenciante"), ... A Composição intitula-se
-<b>{{ composicao }}</b> ...</p>
+entre <b>{{ licenciado }}</b> (doravante referido como "Licenciado"), com endereço principal no {{ pais }},
+e <b>Nemésio Alberto Funvo</b> (doravante "Licenciante"), com endereço principal em Luanda, Angola. O Licenciante garante que controla os direitos mecânicos 
+sobre a obra musical protegida por direitos autorais. A Composição intitula-se 
+<b>{{ composicao }}</b> a partir e antes da data mencionada acima. A composição, incluindo a música, foi composta 
+por <b>Nemésio Alberto Funvo</b> ("Compositor") e é gerenciada pelo Licenciante.</p>
+
+<hr>
 
 <h2>Uso Master</h2>
-<p> ...cola o texto aqui... </p>
+<p>O Licenciante concede ao Licenciado uma licença <b>não-exclusiva</b> (esta "Licença") para 
+gravar vocalmente, sincronizar, usar, distribuir e explorar comercialmente a Composição, em 
+parte ou na sua totalidade, e substancialmente na sua forma original, em uma ou mais 
+gravações ("Gravação Master").</p>
 
-<!-- repete h2 + p para cada secção:
-     Direitos Mecânicos (usa {{ valor }}), Direitos de Performance,
-     Direitos de Sincronização, Direitos de Transmissão, Amostras de Áudio,
-     Créditos, Consideração (usa {{ valor }}), Disposições Gerais, Publicação -->
+<h2>Direitos Mecânicos</h2>
+<p>O Licenciante concede ao Licenciado uma licença não-exclusiva para usar a Gravação 
+Master na reprodução, duplicação, fabricação e distribuição de discos fonográficos, fitas 
+cassete, discos compactos, downloads digitais, outras gravações de áudio e digitais, e 
+quaisquer versões derivadas (coletivamente "Gravações") com <b>limite de até {{ copias }} 
+cópias</b>, em todo o mundo, mediante o pagamento ao Licenciante da quantia de <b>R${{ valor }}</b>, cujo 
+recebimento da primeira parcela é confirmado.</p>
 
-<p><b>As partes executaram devidamente este contrato na data acima mencionada.</b></p>
+<h2>Direitos de Performance</h2>
+<p>O Licenciante concede ao Licenciado uma licença <b>não-exclusiva</b> para utilizar a Gravação 
+Master em apresentações <b>sem fins lucrativos</b>, em shows, eventos e concertos ilimitados, 
+sem limitação territorial ou de frequência. O Licenciado <b>não poderá monetizar</b> essas 
+apresentações com esta licença.</p>
+
+<h2>Direitos de Sincronização</h2>
+<p>O Licenciante concede ao Licenciado direitos de sincronização <b>limitados</b> para <b>{{ lic.videoclipes }} videoclipe(s)</b> transmitido online (YouTube, Vimeo, etc.), com <b>até {{ visualizacoes }} visualizações.</b> 
+Uma licença de sincronização separada será necessária para qualquer uso adicional, 
+incluindo televisão, cinema ou videogames.</p>
+
+<h2>Direitos de Transmissão</h2>
+<p>O Licenciante concede ao Licenciado uma licença não-exclusiva para transmitir a 
+Gravação Master em <b>até {{ estações_de_rádio }} estações de rádio</b> por meio de {{ canais_de_transmissão }} canais de 
+transmissão, respectivamente. O Licenciado <b>não poderá receber compensação</b> por essas 
+transmissões. </p>
+
+<h2>Amostras de Áudio</h2>
+<p>A liberação de amostras de terceiros é de responsabilidade exclusiva do Licenciado.</p>
+
+<h2>Créditos</h2>
+<p>O Licenciado deverá reconhecer a autoria original da Composição de maneira adequada e 
+razoável em todos os formatos de mídia e apresentações, sob o nome <b>"Nemésio Skillz"</b>, 
+por escrito sempre que possível, e de forma vocal quando aplicável.</p>
+
+<hr>
+
+<h2>Considerações Finais</h2>
+<p>Como contrapartida pelos direitos concedidos sob este contrato, o Licenciado pagará ao 
+Licenciante a quantia de <b>R$ {{ valor }}</b> e outras contraprestações válidas, pagáveis a <b>"Nemésio 
+Alberto Funvo"</b>, cujo recebimento é confirmado.</p>
+
+<hr>
+
+<h2>Disposições Gerais</h2>
+<p>Esta licença é <b>intransferível</b>, limitada à Composição especificada acima, <b>não concede ou 
+transfere qualquer direito de execução pública para fins lucrativos</b>, e constitui o 
+contrato completo entre o Licenciante e o Licenciado. Será vinculativa às partes e seus 
+respectivos sucessores, cessionários e representantes legais.</p>
+
+<hr>
+
+<h2>Publicação</h2>
+<ul>
+  <li><b>{{ licenciado }}</b> detém <b>100,00% dos direitos de publicação da composição</b>.</li>
+  <li><b>Nemésio Alberto Funvo</b> detém <b>0% dos direitos de publicação</b>.</li>
+</ul>
+
+<hr>
+
+  <p><b>As partes executaram devidamente este contrato na data acima mencionada.</b></p>
 
 <table width="100%">
   <tr>
     <td width="50%">
       Licenciante:<br>
-      <img src="data:image/png;base64,{{ assinatura_b64 }}" height="60"><br>
+      <img src="data:image/png;base64,{{ assinatura_b64 }}" style="height:60px; display:block;">
       Data: {{ data_curta }}<br>
       Nemésio Alberto Funvo - Produtor
     </td>
     <td width="50%">
       Licenciado:<br><br><br>
-      Data: __/__/2026<br>
+      Data: __/__/____<br>
       {{ licenciado }} - Artista
     </td>
   </tr>
